@@ -1,0 +1,28 @@
+name: 波形の更新
+
+on:
+  schedule:
+    - cron: "17 0 1 * *"   # 毎月1日 9:17(日本時間)ごろ
+  workflow_dispatch:        # 手動でも動かせる
+
+permissions:
+  contents: write           # 描き直した絵をこのリポジトリに保存するため
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: 波形を描き直す
+        run: python3 .github/scripts/timing.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: 変わっていれば保存する
+        run: |
+          git add timing-dark.svg timing-light.svg README.md
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "波形を更新"
+          git push
