@@ -5,5 +5,5 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="timing-dark.svg">
-  <img src="timing-light.svg" alt="2026年1月から2026年12月に、各言語のコードを更新した月。C++: 1・3・7・8・9・10月、C#: 3・5・6・7・8・9・10・11・12月、Python: 1・3・9月、Kotlin: 1・10月" width="100%">
+  <img src="timing-light.svg" alt="2026年1月から2026年12月に、各言語のコードを更新した月。C++: 1・3・7・8・9・10月、C#: 3・5・6・7・8・9・10・11・12月、Python: 1・3・9月、Kotlin: 1・10・12月" width="100%">
 </picture>
